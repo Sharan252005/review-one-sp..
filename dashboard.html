@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyForge AI - Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-container">
+      <svg class="logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="logoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#4ECDC4;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#45B7D1;stop-opacity:1" />
+          </linearGradient>
+          <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#FFE66D;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#FF6B9D;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <!-- Modern Book/Notebook -->
+        <rect x="25" y="20" width="45" height="60" fill="url(#logoGrad1)" rx="5" opacity="0.9"/>
+        <rect x="30" y="25" width="35" height="50" fill="rgba(255,255,255,0.85)" rx="3"/>
+        <!-- Pages/Lines -->
+        <line x1="35" y1="35" x2="60" y2="35" stroke="#FF6B6B" stroke-width="2" opacity="0.6"/>
+        <line x1="35" y1="42" x2="58" y2="42" stroke="#4ECDC4" stroke-width="2" opacity="0.6"/>
+        <line x1="35" y1="49" x2="55" y2="49" stroke="#45B7D1" stroke-width="2" opacity="0.6"/>
+        <line x1="35" y1="56" x2="62" y2="56" stroke="#FFE66D" stroke-width="2" opacity="0.6"/>
+        <!-- Lightning Bolt (AI/Energy) -->
+        <path d="M 75 30 L 85 30 L 80 45 L 95 45 L 85 70 L 75 55 L 80 55 L 75 30 Z" fill="url(#logoGrad2)"/>
+        <!-- Sparkles/Stars -->
+        <circle cx="95" cy="20" r="3" fill="#FFE66D" opacity="0.8"/>
+        <circle cx="20" cy="25" r="2.5" fill="#FF6B9D" opacity="0.7"/>
+        <circle cx="100" cy="75" r="2" fill="#4ECDC4" opacity="0.6"/>
+        <!-- Checkmark badge -->
+        <circle cx="85" cy="75" r="12" fill="#4ECDC4" opacity="0.9"/>
+        <path d="M 80 75 L 83 78 L 90 71" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h1>StudyForge AI</h1>
+    </div>
+    <div class="user-info">
+      <button onclick="goToModules()" class="modules-btn">📚 current study plans</button>
+      <button onclick="openHelpModal()" class="help-btn">Help & Support</button>
+      <span id="userName">Welcome, User!</span>
+      <button onclick="logout()" class="logout-btn">Logout</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <div class="main-content">
+    <!-- ==================== STUDY PLANNER CONTAINER ==================== -->
+    <div class="container study-planner-container">
+      <div class="container-header">
+        <h2 style="background-color: white;">📚 Study Planner</h2>
+        <span class="container-icon">📖</span>
+      </div>
+
+      <!-- Add Subject Form -->
+      <div class="add-subject-section">
+        <h3>Add New Study Plan</h3>
+        <div class="form-container">
+          <div class="form-group full-width">
+            <label for="subjectName">Select Subject</label>
+            <select id="subjectName" onchange="handleSubjectChange()">
+              <option value="">-- Select or Type Custom Subject --</option>
+              <optgroup label="Engineering">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                <option value="Database Management Systems">Database Management Systems</option>
+                <option value="Operating Systems">Operating Systems</option>
+                <option value="Computer Networks">Computer Networks</option>
+                <option value="Software Engineering">Software Engineering</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Internet of Things">Internet of Things</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+              </optgroup>
+              <optgroup label="Science">
+                <option value="Biology">Biology</option>
+                <option value="Organic Chemistry">Organic Chemistry</option>
+                <option value="Physical Chemistry">Physical Chemistry</option>
+                <option value="Statistics">Statistics</option>
+                <option value="Calculus">Calculus</option>
+                <option value="Linear Algebra">Linear Algebra</option>
+              </optgroup>
+              <optgroup label="Business & Commerce">
+                <option value="Accounting">Accounting</option>
+                <option value="Economics">Economics</option>
+                <option value="Business Management">Business Management</option>
+                <option value="Finance">Finance</option>
+                <option value="Marketing">Marketing</option>
+              </optgroup>
+              <optgroup label="Arts & Humanities">
+                <option value="English Literature">English Literature</option>
+                <option value="History">History</option>
+                <option value="Psychology">Psychology</option>
+                <option value="Philosophy">Philosophy</option>
+                <option value="Sociology">Sociology</option>
+              </optgroup>
+            </select>
+            <input type="text" id="customSubjectName" placeholder="Or enter custom subject name" class="custom-subject-input">
+          </div>
+          
+          <div class="form-group">
+            <label for="examDate">Exam Date</label>
+            <input type="date" id="examDate">
+          </div>
+          
+          <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate">
+          </div>
+          
+          <div class="form-group">
+            <label for="hours">Hours per Day</label>
+            <input type="number" id="hours" placeholder="Hours" min="0.5" step="0.5">
+          </div>
+          
+          <div class="form-group">
+            <label for="days">Number of Days</label>
+            <input type="number" id="days" placeholder="Days" min="1">
+          </div>
+          
+          <button onclick="addSubject()" class="add-btn">Add to Plan</button>
+        </div>
+      </div>
+
+      <!-- File Upload Section -->
+      <div class="file-upload-section">
+        <h3 style="background-color: white;">Upload Study Materials</h3>
+        <div class="upload-info">
+          <p>You can upload multiple files at once. Maximum file size: 150MB per file. All file types are supported (PDF, DOC, DOCX, TXT, Images, Videos, etc.)</p>
+        </div>
+        <div class="upload-container">
+          <select id="uploadSubjectSelect" title="Select subject for file upload">
+            <option value="">-- Select Subject for Upload --</option>
+          </select>
+          <input type="file" id="fileUpload" multiple class="file-input-hidden">
+          <label for="fileUpload" class="upload-label">
+            <span class="upload-icon">📎</span> Choose Files (All file types supported, up to 150MB each)
+          </label>
+          <div id="fileList" class="file-list"></div>
+          <div id="uploadProgress" class="upload-progress-container"></div>
+          <button onclick="uploadFiles()" class="upload-btn hidden" id="uploadBtn">Upload Files</button>
+        </div>
+      </div>
+
+      <!-- Study Session Timer -->
+      <div class="study-session-section">
+        <h3>Active Study Session</h3>
+        <div class="timer-container">
+          <div class="timer-display" id="timerDisplay">
+            <div class="timer-time">00:00:00</div>
+            <div class="timer-status" id="timerStatus">Ready to Start</div>
+          </div>
+          <div class="timer-controls">
+            <button onclick="startStudySession()" class="timer-btn start-btn" id="startTimerBtn">Start Study</button>
+            <button onclick="pauseTimer()" class="timer-btn pause-btn hidden" id="pauseTimerBtn">Pause</button>
+            <button onclick="resumeTimer()" class="timer-btn resume-btn hidden" id="resumeTimerBtn">Resume</button>
+            <button onclick="stopTimer()" class="timer-btn stop-btn hidden" id="stopTimerBtn">Stop</button>
+          </div>
+          <div class="break-indicator hidden" id="breakIndicator">
+            <div class="break-content">
+              <span class="break-icon">☕</span>
+              <span class="break-text">Break Time - Timer Paused</span>
+            </div>
+          </div>
+          <div class="session-info">
+            <select id="sessionSubjectSelect" class="session-select" title="Select subject for study session">
+              <option value="">Select Subject for Session</option>
+            </select>
+            <select id="sessionTopicSelect" class="session-select" title="Select topic for study session">
+              <option value="">Select Topic (Optional)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Study Plans Display -->
+      <div class="plans-section">
+        <h3>Your Study Plans</h3>
+        
+        <div class="table-container">
+          <table id="plansTable">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Exam Date</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Hours/Day</th>
+                <th>Total Days</th>
+                <th>Materials</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="plansTableBody">
+              <!-- Plans will be dynamically added here -->
+            </tbody>
+          </table>
+          
+          <div id="emptyState" class="empty-state">
+            <p>No study plans yet. Add your first subject above!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================subject MODULES CONTAINER ==================== -->
+    <div class="container modules-container">
+      <div class="container-header">
+        <h2>📚 My plans</h2>
+        <span class="container-icon">🎓</span>
+      </div>
+      <div class="modules-content">
+        <div class="module-description">
+          <p>Organize and manage your learning modules efficiently. Create module-based study plans and track your progress through structured learning paths.</p>
+        </div>
+        <button onclick="goToModules()" class="modules-btn-large">View All Modules</button>
+        <div id="recentModules" class="recent-modules">
+          <!-- Recent modules will be populated here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EMERGENCY STUDY MODE CONTAINER ==================== -->
+    <div class="container emergency-container">
+      <div class="container-header">
+        <h2>🚨 Emergency Study Mode</h2>
+        <span class="container-icon">⚡</span>
+      </div>
+      <div class="emergency-content">
+        <div class="emergency-description">
+          <p>When you need to study fast! Emergency mode gives you quick access to your most important materials and creates a focused study environment.</p>
+        </div>
+        <div class="emergency-options">
+          <select id="emergencySubjectSelect" class="emergency-select" title="Select subject for emergency mode">
+            <option value="">-- Select Subject for Emergency Mode --</option>
+          </select>
+          <button onclick="activateEmergencyMode()" class="emergency-btn">Activate Emergency Mode</button>
+        </div>
+        <div id="emergencyStats" class="emergency-stats">
+          <!-- Stats will be populated here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject Details Modal -->
+  <div id="subjectModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeSubjectModal()">&times;</span>
+      <h2 id="modalSubjectName">Subject Details</h2>
+      <div id="modalContent">
+        <!-- Content will be dynamically added -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Analysis Modal -->
+  <div id="analysisModal" class="modal">
+    <div class="modal-content large-modal">
+      <span class="close" onclick="closeAnalysisModal()">&times;</span>
+      <h2 id="analysisSubjectName">Subject Analysis</h2>
+      <div id="analysisContent">
+        <!-- Content will be dynamically added -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency Study Mode Modal -->
+  <div id="emergencyModal" class="modal">
+    <div class="modal-content large-modal">
+      <span class="close" onclick="closeEmergencyModal()">&times;</span>
+      <h2 id="emergencySubjectName">🚨 Emergency Study Mode</h2>
+      <div id="emergencyContent">
+        <!-- Content will be dynamically added -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== HELP & SUPPORT CONTAINER ==================== -->
+  <div class="container help-support-container">
+    <div class="container-header">
+      <h2>🆘 Help & Support</h2>
+      <span class="container-icon">❓</span>
+    </div>
+    <div id="helpContainer" class="help-container">
+      <div class="help-content">
+        <div class="help-intro">
+          <p>Need assistance? We're here to help! Get answers to common questions, report issues, or send us your feedback.</p>
+        </div>
+        <div class="help-options">
+          <button onclick="openHelpFAQ()" class="help-option-btn">
+            <span class="icon">📖</span>
+            <span class="text">FAQ</span>
+          </button>
+          <button onclick="openHelpContact()" class="help-option-btn">
+            <span class="icon">✉️</span>
+            <span class="text">Contact Us</span>
+          </button>
+          <button onclick="openHelpGuide()" class="help-option-btn">
+            <span class="icon">🎓</span>
+            <span class="text">User Guide</span>
+          </button>
+          <button onclick="openHelpFeedback()" class="help-option-btn">
+            <span class="icon">💬</span>
+            <span class="text">Send Feedback</span>
+          </button>
+        </div>
+        <form id="helpForm" class="help-form" onsubmit="submitHelpRequest(event)" style="display:none;">
+          <div class="form-group">
+            <label for="helpName">Your Name</label>
+            <input type="text" id="helpName" required placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="helpEmail">Your Email</label>
+            <input type="email" id="helpEmail" required placeholder="your.email@example.com">
+          </div>
+          <div class="form-group">
+            <label for="helpSubject">Subject</label>
+            <select id="helpSubject" required>
+              <option value="">Select a topic</option>
+              <option value="Technical Issue">Technical Issue</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="Question">Question</option>
+              <option value="Bug Report">Bug Report</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="helpMessage">Message</label>
+            <textarea id="helpMessage" required rows="6" placeholder="Describe your issue or question in detail..."></textarea>
+          </div>
+          <button type="submit" class="help-submit-btn">Send Message</button>
+        </form>
+        <p id="helpMessageStatus" class="msg"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Study Viewer Modal -->
+  <div id="studyViewerModal" class="modal">
+    <div class="modal-content study-viewer-modal">
+      <span class="close" onclick="closeStudyViewer()">&times;</span>
+      <div class="viewer-header">
+        <h2 id="viewerMaterialName">Study Material</h2>
+        <div class="viewer-progress-info">
+          <span id="viewerPageInfo">Page 1 of 1</span>
+          <span id="viewerProgressPercent">0% Complete</span>
+        </div>
+      </div>
+      <div class="viewer-controls">
+        <button onclick="previousPage()" class="viewer-btn" id="prevPageBtn">← Previous</button>
+        <input type="number" id="pageInput" min="1" value="1" onchange="goToPage(this.value)" title="Go to page number" placeholder="Page">
+        <button onclick="nextPage()" class="viewer-btn" id="nextPageBtn">Next →</button>
+        <button onclick="markPageRead()" class="viewer-btn mark-read-btn">Mark as Read</button>
+        <button onclick="markAllRead()" class="viewer-btn mark-all-btn">Mark All Read</button>
+      </div>
+      <div id="studyViewerContent" class="study-viewer-content">
+        <!-- PDF or text content will be rendered here -->
+      </div>
+      <div class="viewer-footer">
+        <div class="page-progress-bar">
+          <div id="pageProgressFill" class="page-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div id="quizModal" class="modal">
+    <div class="modal-content quiz-modal">
+      <span class="close" onclick="closeQuizModal()">&times;</span>
+      <h2 id="quizSubjectName">Quiz Session</h2>
+      <div id="quizContent">
+        <!-- Quiz content will be dynamically added -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal (Hidden, but kept for backward compatibility) -->
+  <div id="helpModal" class="modal">
+    <div class="modal-content help-modal">
+      <span class="close" onclick="closeHelpModal()">&times;</span>
+      <h2>Help & Support</h2>
+      <div class="help-content">
+        <!-- Redirected to container above -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
